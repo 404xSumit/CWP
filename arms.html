@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chest Training - Fit-Verse</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lemon+Milk:wght@400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Lemon Milk', sans-serif;
+        }
+
+        :root {
+            --primary-cream: #f1f3e0;
+            --primary-light-green: #d2dcb6;
+            --primary-sage: #869c7e;
+            --primary-deep-green: #414d3e;
+            --text-dark: #2c2c2c;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-cream) 0%, var(--primary-light-green) 100%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-sage) 0%, var(--primary-deep-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @keyframes slide-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Navigation Styles */
+        nav {
+            position: fixed;
+            top: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            background: rgba(241, 243, 224, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(120, 136, 115, 0.2);
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            width: auto;
+            max-width: 90%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .logo-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: linear-gradient(135deg, var(--primary-sage) 0%, var(--primary-deep-green) 50%, var(--primary-sage) 100%);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(120, 136, 115, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .logo-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px rgba(120, 136, 115, 0.3);
+        }
+
+        .logo-icon svg {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 1.125rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary-sage) 0%, var(--primary-deep-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: none;
+        }
+
+        @media (min-width: 640px) {
+            .logo-text {
+                display: inline;
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 0.5rem;
+            }
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-deep-green);
+            font-size: 1rem;
+            padding: 0.5rem 0;
+            text-decoration: none;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -0.25rem;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-sage), var(--primary-deep-green));
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            margin-top: 120px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: slide-in-up 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--primary-deep-green);
+            line-height: 1.6;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Info Section */
+        .info-section {
+            background: linear-gradient(135deg, rgba(241, 243, 224, 0.95) 0%, rgba(210, 220, 182, 0.95) 100%);
+            border: 1px solid rgba(161, 188, 152, 0.2);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 60px;
+            animation: slide-in-up 0.8s ease-out;
+        }
+
+        .info-section h2 {
+            font-size: 28px;
+            margin-bottom: 16px;
+            color: var(--primary-deep-green);
+        }
+
+        .info-section p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+
+        .benefits-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .benefits-list li {
+            padding: 10px 0;
+            padding-left: 24px;
+            position: relative;
+            color: var(--text-dark);
+            font-size: 15px;
+        }
+
+        .benefits-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary-sage);
+            font-weight: bold;
+        }
+
+        /* Horizontal layout for chest sections */
+        .chest-sections {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            margin-top: 40px;
+        }
+
+        .chest-section {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(241, 243, 224, 0.95) 0%, rgba(210, 220, 182, 0.95) 100%);
+            border: 1px solid rgba(161, 188, 152, 0.2);
+            border-radius: 20px;
+            padding: 32px;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            animation: slide-in-up 0.8s ease-out forwards;
+        }
+
+        .chest-section:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .chest-section:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .chest-section:hover {
+            transform: translateY(-12px);
+            border-color: rgba(161, 188, 152, 0.4);
+            box-shadow: 0 24px 64px rgba(120, 136, 115, 0.2);
+        }
+
+        /* Image section with adjusted dimensions */
+        .chest-image-wrapper {
+            flex-shrink: 0;
+            width: 280px;
+            height: 280px;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.4s ease;
+        }
+
+        .chest-section:hover .chest-image-wrapper {
+            transform: scale(1.05);
+        }
+
+        .chest-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .chest-section:hover .chest-image {
+            transform: scale(1.08);
+        }
+                /* Back Button Styling */
+        .back-button {
+            position: fixed;
+            left: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 40;
+            background: linear-gradient(135deg, var(--primary-sage) 0%, var(--primary-deep-green) 100%);
+            border: 2px solid var(--primary-deep-green);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(120, 136, 115, 0.2);
+            color: var(--primary-cream);
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .back-button:hover {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 12px 30px rgba(120, 136, 115, 0.3);
+            background: linear-gradient(135deg, var(--primary-deep-green) 0%, var(--primary-sage) 100%);
+        }
+
+        .back-button:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        @media (max-width: 768px) {
+            .back-button {
+                left: 12px;
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+        }
+        /* End Back Button Styling */
+
+        /* Content section with description */
+        .chest-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .chest-content h3 {
+            font-size: 26px;
+            margin-bottom: 12px;
+            color: var(--primary-deep-green);
+        }
+
+
+        .chest-content p {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        /* Button styling */
+        .chest-btn {
+            background: linear-gradient(135deg, var(--primary-sage) 0%, var(--primary-deep-green) 100%);
+            color: var(--primary-cream);
+            border: none;
+            padding: 14px 32px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            font-family: 'Lemon Milk', sans-serif;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .chest-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(120, 136, 115, 0.25);
+        }
+
+        /* Responsive layout adjustments */
+        @media (max-width: 1024px) {
+            .chest-section {
+                gap: 20px;
+                padding: 24px;
+            }
+
+            .chest-image-wrapper {
+                width: 200px;
+                height: 200px;
+            }
+
+            .chest-content h3 {
+                font-size: 22px;
+            }
+
+            .chest-content p {
+                font-size: 14px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .info-section {
+                padding: 24px;
+            }
+
+            .container {
+                margin-top: 100px;
+                padding: 16px;
+            }
+
+            /* Stack vertically on mobile */
+            .chest-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .chest-image-wrapper {
+                width: 100%;
+                height: 220px;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .chest-content {
+                width: 100%;
+            }
+
+            .chest-btn {
+                width: 100%;
+            }
+            
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Button -->
+    <button class="back-button" onclick="goBack()" title="Go Back">
+        ←
+    </button>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">
+                <svg fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+            </div>
+            <span class="logo-text">Fit-Verse</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/" class="nav-link">HOME</a>
+            <a href="{{url_for('body_metrics')}}" class="nav-link">BODY METRICS</a>
+            <a href="{{url_for('track_page')}}" class="nav-link">TRACK</a>
+            <a href="{{url_for('exercise_page')}}" class="nav-link active">EXERCISE</a>
+        </div>
+    </nav>
+
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1 class="gradient-text">Arms Training Mastery</h1>
+            <p>Build a powerful, sculpted chest through targeted training. Learn the best techniques for each arm region.</p>
+        </div>
+
+    <!-- Info Section -->
+    <div class="info-section">
+        <h2>Understanding Arm Muscles & Pull/Push Movements</h2>
+        <p>The arm muscles, including the biceps, triceps, brachialis, and forearm muscles, are essential for upper body strength, grip, and functional performance. Pull and push movements allow you to move, lift, and manipulate objects effectively.</p>
+        
+        <p><strong>Why Arm Movements Matter:</strong> Arm exercises build strength, improve grip, enhance functional abilities, and contribute to overall upper-body aesthetics.</p>
+        
+        <p><strong>Key Benefits:</strong></p>
+        <ul class="benefits-list">
+            <li>Increased bicep and tricep size and definition</li>
+            <li>Improved forearm strength and grip</li>
+            <li>Enhanced pulling and pushing power for daily activities and sports</li>
+            <li>Better joint stability and injury prevention</li>
+            <li>Balanced upper-body development and functional strength</li>
+        </ul>
+    </div>
+
+
+        <!-- Chest Training Sections - Horizontal Layout -->
+        <h2 style="text-align: center; font-size: 28px; margin: 40px 0 32px 0; color: var(--primary-deep-green);">Arm Regions & Training</h2>
+        
+        <div class="chest-sections">
+            <!-- Biceps Section -->
+            <div class="chest-section">
+                <div class="chest-image-wrapper">
+                    <img src="{{ url_for('static', filename='biceps.png') }}" alt="Upper Chest Training" class="chest-image">
+                </div>
+                <div class="chest-content">
+                    <h3>Biceps</h3>
+                    <p>The biceps is a two-headed muscle of the upper arm consisting of a short head (medial side) and a long head (lateral side). It is primarily responsible for elbow flexion and forearm supination, with the long head also assisting in shoulder flexion.</p>
+                    <a href="{{url_for('biceps')}}"><button class="chest-btn" onclick="redirectToExercise('biceps.html')">Start Exercising</button></a>
+                </div>
+            </div>
+
+            <!-- Triceps Section -->
+            <div class="chest-section">
+                <div class="chest-image-wrapper">
+                    <img src="{{ url_for('static', filename='triceps.png') }}" alt="Middle Chest Training" class="chest-image">
+                </div>
+                <div class="chest-content">
+                    <h3>Triceps</h3>
+                    <p>The triceps is a three-headed muscle at the back of the upper arm, consisting of the long head, lateral head, and medial head. It is primarily responsible for elbow extension, with the long head also assisting in shoulder extension and adduction.</p>
+                    <a href="{{url_for('triceps')}}"><button class="chest-btn" onclick="redirectToExercise('triceps.html')">Start Exercising</button></a>
+                </div>
+            </div>
+
+            <!-- Forearms Section -->
+            <div class="chest-section">
+                <div class="chest-image-wrapper">
+                    <img src="{{ url_for('static', filename='forearms.png') }}" alt="Lower Chest Training" class="chest-image">
+                </div>
+                <div class="chest-content">
+                    <h3>Forearms</h3>
+                    <p>The forearm muscles are a group of muscles located between the elbow and the wrist, divided into flexors (front) and extensors (back). They are primarily responsible for wrist movement, finger movement, and grip strength, as well as assisting in forearm pronation and supination.</p>
+                    <a href="{{url_for('forearms')}}"><button class="chest-btn" onclick="redirectToExercise('forearms.html')">Start Exercising</button></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function redirectToExercise(page) {
+            console.log("Redirecting to: " + page);
+            window.location.href = page;
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+
+
+
+        
+        // Scroll animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.chest-section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Navbar active link on scroll
+        window.addEventListener('scroll', () => {
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('active'));
+            
+            if (window.scrollY < 500) {
+                navLinks[0].classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

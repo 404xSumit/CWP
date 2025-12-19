@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Body Metrics Calculator | Fit-Verse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lemon:wght@400&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Lemon+Milk:wght@400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Lemon Milk', sans-serif;
+        }
+
+        :root {
+            --primary-green: #2d7e5e;
+            --light-cream: #faf9f6;
+            --primary-cream: #f1f3e0;
+            --primary-light-green: #d2dcb6;
+            --primary-sage: #869c7e;
+            --dark-text: #1a1a1a;
+            --sage-accent: #b8c9b8;
+            --neon-purple: #414d3e;
+            --neon-blue: #869c7e;
+            --neon-pink: #ff006e;
+            --glass-bg: rgba(250, 249, 246, 0.15);
+            --glass-border: rgba(45, 126, 94, 0.3);
+            --primary-deep-green: #414d3e;
+            --primary-sage: #869c7e;
+        }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            background: linear-gradient(135deg, var(--primary-cream) 0%, var(--primary-light-green) 100%);
+            color: var(--dark-text);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+            padding-top: 4rem;
+        }
+
+        /* Animated Background Elements */
+        .background-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(45, 126, 94, 0.1);
+            border-radius: 50%;
+            animation: float-particle 20s infinite ease-in-out;
+        }
+
+        @keyframes float-particle {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+            50% { transform: translateY(-100px) translateX(50px); opacity: 0.8; }
+        }
+
+        
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-green), var(--neon-purple), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--dark-text);
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            color: var(--sage-accent);
+            font-weight: 500;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* Navigation Styles */
+        nav {
+            position: fixed;
+            top: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            background: #d0e4c8bd;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(120, 136, 115, 0.2);
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            width: auto;
+            max-width: 90%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .logo-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: linear-gradient(135deg, var(--primary-sage) 0%, var(--primary-deep-green) 50%, var(--primary-sage) 100%);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(120, 136, 115, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .logo-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px rgba(120, 136, 115, 0.3);
+        }
+
+        .logo-icon svg {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 1.125rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary-sage) 0%, var(--primary-deep-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: none;
+        }
+
+        @media (min-width: 640px) {
+            .logo-text {
+                display: inline;
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 0.5rem;
+            }
+        }
+
+        
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-deep-green);
+            font-size: 1rem;
+            padding: 0.5rem 0;
+            text-decoration: none;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0.1rem;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: linear-gradient(90deg, var(--primary-sage), var(--primary-deep-green));
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+            
+        }
+                /* Gradient accents */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-sage) 0%, var(--primary-deep-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gradient-radial {
+            background: radial-gradient(circle at 20% 50%, rgba(161, 188, 152, 0.08) 0%, transparent 50%);
+        }
+
+
+        /* Main Content Grid */
+        .content-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        /* Left Column - Form */
+        .form-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 3rem;
+            animation: fadeInLeft 0.8s ease 0.2s both;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .form-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary-green);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.7rem;
+            color: var(--dark-text);
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(45, 126, 94, 0.2);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.7);
+            font-family: 'Sora', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            color: var(--dark-text);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--neon-purple);
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 0 0 3px rgba(184, 78, 255, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+            color: rgba(0, 0, 0, 0.671);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(149, 179, 94, 0.541);
+        }
+
+        .calculate-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .calculate-btn:hover::before {
+            left: 100%;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 50px rgba(134, 179, 105, 0.589), 0 0 20px rgba(105, 206, 122, 0.4);
+        }
+
+        .calculate-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .calculate-btn.loading {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        /* Right Column - Results */
+        .results-section {
+            animation: fadeInRight 0.8s ease 0.2s both;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .results-placeholder {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 2px dashed var(--glass-border);
+            border-radius: 24px;
+            padding: 3rem;
+            text-align: center;
+            color: var(--sage-accent);
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .results-placeholder svg {
+            width: 80px;
+            height: 80px;
+            opacity: 0.3;
+        }
+
+        /* Results Grid */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Flip Card */
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 280px;
+            perspective: 1000px;
+            cursor: pointer;
+            animation: scaleIn 0.6s ease forwards;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .flip-card-front {
+            background: linear-gradient(135deg, var(--glass-bg), rgba(184, 78, 255, 0.05));
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .flip-card-front.bmr {
+            border-top: 3px solid var(--neon-blue);
+        }
+
+        .flip-card-front.tdee {
+            border-top: 3px solid var(--neon-purple);
+        }
+
+        .flip-card-front.maintenance {
+            border-top: 3px solid var(--primary-green);
+        }
+
+        .flip-card-front.deficit {
+            border-top: 3px solid var(--neon-pink);
+        }
+
+        .flip-card-front.surplus {
+            border-top: 3px solid #ffa500;
+        }
+
+        .flip-card-front:hover {
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .flip-card-back {
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transform: rotateY(180deg);
+            color: white;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .result-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .result-label {
+            font-size: 0.85rem;
+            color: var(--sage-accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .result-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--neon-purple), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: numberFlip 0.8s ease;
+        }
+
+        @keyframes numberFlip {
+            0% {
+                opacity: 0;
+                transform: rotateX(90deg);
+            }
+            100% {
+                opacity: 1;
+                transform: rotateX(0);
+            }
+        }
+
+        .result-unit {
+            font-size: 0.85rem;
+            color: var(--dark-text);
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* Loading Animation */
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(184, 78, 255, 0.2);
+            border-top: 4px solid var(--neon-purple);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .content-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .results-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+
+            .flip-card {
+                height: 240px;
+            }
+
+            .container {
+                padding: 2rem 1rem;
+            }
+        }
+
+        /* Utility Classes */
+        .text-glow {
+            text-shadow: 0 0 10px rgba(184, 78, 255, 0.3);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Particles -->
+    <div class="background-elements" id="particles"></div>
+
+   <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">
+                <svg fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+            </div>
+            <span class="logo-text">Fit-Verse</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/" class="nav-link">HOME</a>
+            <a href="{{url_for('body_metrics')}}" class="nav-link active">BODY METRICS</a>
+            <a href="{{url_for('track_page')}}" class="nav-link">TRACK</a>
+            <a href="{{url_for('exercise_page')}}" class="nav-link ">EXERCISE</a>
+        </div>
+    </nav>
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>Body Metrics Analyzer</h1>
+            <p>Calculate your BMR, TDEE, Fat-Loss & Muscle-Gain calories</p>
+            <p class="hero-subtitle">Get personalized nutrition metrics powered by science</p>
+        </div>
+
+        <!-- Content Wrapper -->
+        <div class="content-wrapper">
+            <!-- Left Column - Form -->
+            <div class="form-section">
+                <h2>Your Details</h2>
+                <form id="metricsForm" method="POST" action="/calculate">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" name="weight" min="20" max="300" placeholder="70" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="height">Height (cm)</label>
+                            <input type="number" id="height" name="height" min="100" max="250" placeholder="175" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" name="age" min="10" max="120" placeholder="25" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="activity">Activity Level</label>
+                        <select id="activity" name="activity" required>
+                            <option value="">Select Activity Level</option>
+                            <option value="1.2">Sedentary (little to no exercise)</option>
+                            <option value="1.375">Lightly Active (1-3 days/week)</option>
+                            <option value="1.55">Moderate Active (3-5 days/week)</option>
+                            <option value="1.725">Very Active (6-7 days/week)</option>
+                            <option value="1.9">Super Active (2x per day)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="calculate-btn">
+                        <span>CALCULATE NOW</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right Column - Results -->
+            <div class="results-section">
+                <div id="resultsPlaceholder" class="results-placeholder">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v6h-6M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M3 21v-6h6"/>
+                    </svg>
+                    <p>Enter your details and click "CALCULATE NOW"</p>
+                    <p style="font-size: 0.8rem; opacity: 0.6;">Click on any result card to learn more</p>
+                </div>
+
+                <div id="resultsGrid" class="results-grid hidden"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+
+        
+// Navigation link active state
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                // e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Update active nav link on scroll
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+
+
+
+
+
+
+
+        // Initialize particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (20 + Math.random() * 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        // BMR Calculation (Mifflin-St Jeor Formula)
+        function calculateBMR(weight, height, age, gender) {
+            let bmr;
+            if (gender === 'male') {
+                bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+            } else {
+                bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+            }
+            return Math.round(bmr);
+        }
+
+        // Form submission
+        document.getElementById('metricsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value);
+            const age = parseFloat(document.getElementById('age').value);
+            const gender = document.getElementById('gender').value;
+            const activity = parseFloat(document.getElementById('activity').value);
+
+            if (!weight || !height || !age || !gender || !activity) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            // Show loading state
+            const btn = document.querySelector('.calculate-btn');
+            btn.classList.add('loading');
+            btn.innerHTML = '<div class="loading-spinner"></div>';
+
+            // Simulate calculation delay for dramatic effect
+            setTimeout(() => {
+                const bmr = calculateBMR(weight, height, age, gender);
+                const tdee = Math.round(bmr * activity);
+                const maintenance = tdee;
+                const fatLoss = Math.round(tdee - 500);
+                const muscleGain = Math.round(tdee + 300);
+
+                displayResults(bmr, tdee, maintenance, fatLoss, muscleGain);
+
+                btn.classList.remove('loading');
+                btn.innerHTML = '<span>CALCULATE NOW</span>';
+            }, 1500);
+        });
+
+        function displayResults(bmr, tdee, maintenance, fatLoss, muscleGain) {
+            const placeholder = document.getElementById('resultsPlaceholder');
+            const grid = document.getElementById('resultsGrid');
+
+            placeholder.classList.add('hidden');
+            grid.classList.remove('hidden');
+
+            const results = [
+                {
+                    label: 'BMR',
+                    value: bmr,
+                    unit: 'cal/day',
+                    icon: '🔥',
+                    class: 'bmr',
+                    description: 'Your Basal Metabolic Rate is the calories your body burns at rest. This is the foundation for all your fitness calculations.'
+                },
+                {
+                    label: 'TDEE',
+                    value: tdee,
+                    unit: 'cal/day',
+                    icon: '⚡',
+                    class: 'tdee',
+                    description: 'Total Daily Energy Expenditure includes BMR plus calories burned through activity. This is your maintenance level.'
+                },
+                {
+                    label: 'Maintenance',
+                    value: maintenance,
+                    unit: 'cal/day',
+                    icon: '⚖',
+                    class: 'maintenance',
+                    description: 'Eat this many calories to maintain your current weight. This is your caloric equilibrium point.'
+                },
+                {
+                    label: 'Fat Loss',
+                    value: fatLoss,
+                    unit: 'cal/day',
+                    icon: '📉',
+                    class: 'deficit',
+                    description: 'A 500 calorie deficit daily equals ~0.5kg (1lb) fat loss per week. Sustainable and scientifically proven.'
+                },
+                {
+                    label: 'Muscle Gain',
+                    value: muscleGain,
+                    unit: 'cal/day',
+                    icon: '📈',
+                    class: 'surplus',
+                    description: 'A 300 calorie surplus daily supports muscle growth. Combine with strength training for best results.'
+                }
+            ];
+
+            grid.innerHTML = '';
+
+            results.forEach((result, index) => {
+                const card = createFlipCard(result, index);
+                grid.appendChild(card);
+            });
+        }
+
+        function createFlipCard(result, index) {
+            const card = document.createElement('div');
+            card.className = 'flip-card';
+            card.style.animationDelay = `${index * 0.1}s`;
+
+            card.innerHTML = `
+                <div class="flip-card-inner">
+                    <div class="flip-card-front ${result.class}">
+                        <div class="result-icon">${result.icon}</div>
+                        <div class="result-label">${result.label}</div>
+                        <div class="result-value">${result.value}</div>
+                        <div class="result-unit">${result.unit}</div>
+                    </div>
+                    <div class="flip-card-back">
+                        <p><strong>${result.label}</strong></p>
+                        <p style="margin-top: 1rem; font-size: 0.85rem;">${result.description}</p>
+                        <p style="margin-top: 1rem; font-size: 0.75rem; opacity: 0.8;">Click to flip back</p>
+                    </div>
+                </div>
+            `;
+
+            card.addEventListener('click', function() {
+                this.classList.toggle('flipped');
+            });
+
+            return card;
+        }
+    </script>
+</body>
+</html>

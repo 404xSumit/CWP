@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fit-Verse | Exercise Library</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lemon+Milk:wght@400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Lemon Milk', sans-serif;
+        }
+
+        :root {
+            --primary-cream: #f1f3e0;
+            --primary-light-green: #d2dcb6;
+            --primary-sage: #869c7e;
+            --primary-deep-green: #414d3e;
+            --text-dark: #2c2c2c;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-cream) 0%, var(--primary-light-green) 100%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Back Button Styling */
+        .back-button {
+            position: fixed;
+            left: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 40;
+            background: linear-gradient(135deg, var(--primary-sage) 0%, var(--primary-deep-green) 100%);
+            border: 2px solid var(--primary-deep-green);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(120, 136, 115, 0.2);
+            color: var(--primary-cream);
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .back-button:hover {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 12px 30px rgba(120, 136, 115, 0.3);
+            background: linear-gradient(135deg, var(--primary-deep-green) 0%, var(--primary-sage) 100%);
+        }
+
+        .back-button:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        @media (max-width: 768px) {
+            .back-button {
+                left: 12px;
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+        }
+        /* End Back Button Styling */
+
+        /* Navigation Styles */
+        nav {
+            position: fixed;
+            top: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            background: rgba(241, 243, 224, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(120, 136, 115, 0.2);
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            width: auto;
+            max-width: 90%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .logo-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: linear-gradient(135deg, var(--primary-sage) 0%, var(--primary-deep-green) 50%, var(--primary-sage) 100%);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(120, 136, 115, 0.15);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .logo-icon:hover {
+            box-shadow: 0 0 30px rgba(120, 136, 115, 0.2);
+        }
+
+        .logo-icon svg {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 1.125rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary-sage) 0%, var(--primary-deep-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: none;
+        }
+
+        @media (min-width: 640px) {
+            .logo-text {
+                display: inline;
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 0.5rem;
+            }
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-deep-green);
+            font-size: 1rem;
+            padding: 0.5rem 0;
+            text-decoration: none;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -0.25rem;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-sage), var(--primary-deep-green));
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 8rem 20px 40px 20px;
+        }
+
+        .cards-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Exercise Card */
+        .exercise-card {
+            background: linear-gradient(135deg, rgba(241, 243, 224, 0.95) 0%, rgba(210, 220, 182, 0.95) 100%);
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            gap: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(120, 136, 115, 0.08);
+            min-height: 280px;
+            border: 1px solid rgba(161, 188, 152, 0.15);
+        }
+
+        .exercise-card:hover {
+            box-shadow: 0 15px 40px rgba(120, 136, 115, 0.12);
+            transform: translateY(-6px);
+            border-color: rgba(161, 188, 152, 0.25);
+            background: linear-gradient(135deg, rgba(241, 243, 224, 0.98) 0%, rgba(210, 220, 182, 0.96) 100%);
+        }
+
+        .card-image {
+            width: 40%;
+            min-width: 280px;
+            border-radius: 16px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary-light-green)/20 0%, var(--primary-sage)/20 100%);
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .exercise-card:hover .card-image img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            width: 60%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-content h2 {
+            font-size: 28px;
+            color: var(--primary-deep-green);
+            margin-bottom: 12px;
+        }
+
+        .card-content p {
+            font-size: 15px;
+            color: var(--primary-sage);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        /* Button */
+        .start-btn {
+            background: linear-gradient(135deg, var(--primary-sage) 0%, var(--primary-deep-green) 100%);
+            color: var(--primary-cream);
+            border: none;
+            padding: 12px 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: fit-content;
+            box-shadow: 0 8px 20px rgba(120, 136, 115, 0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: none;
+            z-index: 0;
+        }
+
+        .start-btn:hover::before {
+            width: 0;
+            height: 0;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(120, 136, 115, 0.18);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, rgba(241, 243, 224, 0.98) 0%, rgba(210, 220, 182, 0.98) 100%);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 1200px;
+            height: 80vh;
+            display: flex;
+            gap: 24px;
+            padding: 24px;
+            position: relative;
+            border: 1px solid rgba(161, 188, 152, 0.15);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--primary-light-green);
+            border: 2px solid var(--primary-deep-green);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 1001;
+            color: var(--primary-deep-green);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-close:hover {
+            background: var(--primary-sage);
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-left {
+            width: 40%;
+            overflow-y: auto;
+            padding-right: 16px;
+        }
+
+        .modal-left h2 {
+            font-size: 28px;
+            color: var(--primary-deep-green);
+            margin-bottom: 16px;
+        }
+
+        .modal-left p {
+            font-size: 15px;
+            color: var(--primary-sage);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .modal-right {
+            width: 60%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #000;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .modal-right video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* Scrollbar styling */
+        .modal-left::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .modal-left::-webkit-scrollbar-track {
+            background: rgba(210, 220, 182, 0.1);
+            border-radius: 10px;
+        }
+
+        .modal-left::-webkit-scrollbar-thumb {
+            background: rgba(134, 156, 126, 0.3);
+            border-radius: 10px;
+        }
+
+        .modal-left::-webkit-scrollbar-thumb:hover {
+            background: rgba(134, 156, 126, 0.5);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                top: 1rem;
+                padding: 0.5rem 1rem;
+                gap: 1rem;
+            }
+
+            .nav-link {
+                font-size: 0.75rem;
+            }
+
+            .container {
+                padding: 6rem 20px 40px 20px;
+            }
+
+            .exercise-card {
+                flex-direction: column;
+                min-height: auto;
+            }
+
+            .card-image {
+                width: 100%;
+                min-width: auto;
+                height: 200px;
+            }
+
+            .card-content {
+                width: 100%;
+            }
+
+            .modal-content {
+                flex-direction: column;
+                height: auto;
+                max-height: 90vh;
+            }
+
+            .modal-left,
+            .modal-right {
+                width: 100%;
+            }
+
+            .modal-right {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 5rem 15px 30px 15px;
+            }
+
+            .card-content h2 {
+                font-size: 20px;
+            }
+
+            .card-content p {
+                font-size: 14px;
+            }
+
+            .modal-content {
+                padding: 16px;
+            }
+
+            .modal-left h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Button -->
+    <button class="back-button" onclick="goBack()" title="Go Back">
+        ←
+    </button>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">
+                <svg fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+            </div>
+            <span class="logo-text">Fit-Verse</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/" class="nav-link">HOME</a>
+            <a href="{{url_for('body_metrics')}}" class="nav-link">BODY METRICS</a>
+            <a href="{{url_for('track_page')}}" class="nav-link">TRACK</a>
+            <a href="{{url_for('exercise_page')}}" class="nav-link active">EXERCISE</a>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="cards-wrapper">
+            <!-- Card 1: Romanian Deadlift (Barbell or Dumbbell) -->
+            <div class="exercise-card" onclick="openModal(1)">
+                <div class="card-image">
+                    <img src="{{ url_for('static', filename='romanian-deadlift.jpg') }}" alt="Incline Dumbbell Press">
+                </div>
+                <div class="card-content">
+                    <div>
+                        <h2>Romanian Deadlift (Barbell or Dumbbell)</h2>
+                        <p>A controlled hip-hinge movement that loads the hamstrings and glutes while keeping the spine neutral. You lower the weight by pushing your hips back with a slight knee bend, then drive the hips forward to stand tall. It builds powerful posterior-chain strength, improves athletic movement, and develops thick hamstrings and glutes with minimal lower-back strain when performed with proper form.</p>
+                    </div>
+                    <button class="start-btn">Start Exercising →</button>
+                </div>
+            </div>
+
+            <!-- Card 2: Seated Leg Curl (Machine) -->
+            <div class="exercise-card" onclick="openModal(2)">
+                <div class="card-image">
+                    <img src="{{ url_for('static', filename='seated-leg-curl-1.jpg') }}" alt="Middle Chest">
+                </div>
+                <div class="card-content">
+                    <div>
+                        <h2>Seated Leg Curl (Machine)</h2>
+                        <p>A hamstring-focused isolation exercise where you curl the pad down by bending your knees while your upper body stays locked in position. It delivers deep, controlled tension on the hamstrings, protects the lower back, and allows you to fully shorten the muscle—making it one of the best exercises for building strong, thick, and stable hamstrings.</p>
+                    </div>
+                    <button class="start-btn">Start Exercising →</button>
+                </div>
+            </div>
+
+            <!-- Card 3: Lying Leg Curl (Machine) -->
+            <div class="exercise-card" onclick="openModal(3)">
+                <div class="card-image">
+                    <img src="{{ url_for('static', filename='Lying_Leg_Curl_.jpeg') }}" alt="Lower Chest">
+                </div>
+                <div class="card-content">
+                    <div>
+                        <h2>Lying Leg Curl (Machine)</h2>
+                        <p>A focused hamstring exercise done while lying face-down, curling your legs upward by bending the knees. It creates intense tension on the hamstrings through a full stretch and strong peak contraction, making it excellent for building strength, muscle thickness, and better knee stability.</p>
+                    </div>
+                    <button class="start-btn">Start Exercising →</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal" onclick="closeModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">×</button>
+
+            <div class="modal-left">
+                <div id="modalTitle"></div>
+                <div id="modalDescription"></div>
+            </div>
+
+            <div class="modal-right">
+                <!-- Video 1 -->
+                <video id="video1" controls style="display: none;">
+                    <source src="{{ url_for('static', filename='RDL Tutorial 3 Simple Steps.mp4') }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                
+                <!-- Video 2 -->
+                <video id="video2" controls style="display: none;">
+                    <source src="{{ url_for('static', filename='Leg Curl Machine - Technogym.mp4') }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                
+                <!-- Video 3 -->
+                <video id="video3" controls style="display: none;">
+                    <source src="{{ url_for('static', filename='LYING LEG CURL MACHINE TUTORIAL 🦵🏼 Lie down and work the hamstrings. legworkout planetfitness.mp4') }}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const exerciseData = {
+            1: {
+                description: `
+                    <h2>Romanian Deadlift (Barbell or Dumbbell)</h2>
+                    <p><strong>Sets:</strong> 4</p>
+                    <p><strong>Reps:</strong> 8-15</p>
+                    <p><strong>Rest:</strong> 60 seconds</p>
+                    <p style="margin-top: 16px;">A slow, controlled hip-hinge exercise where you lower the weight by sliding your hips back while keeping your legs slightly bent and your spine straight. It heavily loads the hamstrings and glutes, builds strong posterior-chain power, improves mobility, and develops dense, athletic lower-body strength without needing heavy weights.</p>
+                `
+            },
+            2: {
+                description: `
+                    <h2>Seated Leg Curl (Machine)</h2>
+                    <p><strong>Sets:</strong> 4</p>
+                    <p><strong>Reps:</strong> 8-15</p>
+                    <p><strong>Rest:</strong> 60 seconds</p>
+                    <p style="margin-top: 16px;">A strict hamstring-isolation exercise where your body stays locked in place while you pull the pad down by bending your knees. It creates strong, consistent tension on the hamstrings through a full range of motion, helping build size, strength, and knee stability without stressing the lower back.</p>
+                `
+            },
+            3: {
+                description: `
+                    <h2>Lying Leg Curl (Machine)</h2>
+                    <p><strong>Sets:</strong> 4</p>
+                    <p><strong>Reps:</strong> 8-15</p>
+                    <p><strong>Rest:</strong> 60 seconds</p>
+                    <p style="margin-top: 16px;">A classic hamstring isolation exercise performed face-down, where you curl your heels toward your glutes against the pad. It places heavy tension on the mid and lower hamstrings, gives a strong squeeze at the top, and helps build dense, powerful hamstrings with minimal lower-back involvement.</p>
+                `
+            }
+        };
+
+        function openModal(cardNumber) {
+            const modal = document.getElementById('modal');
+            const data = exerciseData[cardNumber];
+            
+            document.getElementById('modalDescription').innerHTML = data.description;
+            
+            // Hide all videos
+            document.getElementById('video1').style.display = 'none';
+            document.getElementById('video2').style.display = 'none';
+            document.getElementById('video3').style.display = 'none';
+            
+            
+            // Show selected video
+            const videoId = 'video' + cardNumber;
+            if (document.getElementById(videoId)) {
+                document.getElementById(videoId).style.display = 'block';
+            }
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(event) {
+            if (event && event.target.id !== 'modal') return;
+            document.getElementById('modal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            
+            // Stop all videos when modal closes
+            for (let i = 1; i <= 3; i++) {
+                document.getElementById(`video${i}`).pause();
+            }
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

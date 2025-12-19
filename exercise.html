@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fit-Verse | Exercise Library</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Lemon+Milk:wght@400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Lemon Milk', sans-serif;
+        }
+
+        :root {
+            --primary-cream: #f1f3e0;
+            --primary-light-green: #d2dcb6;
+            --primary-sage: #869c7e;
+            --primary-deep-green: #414d3e;
+            --text-dark: #2c2c2c;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-cream) 0%, var(--primary-light-green) 100%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Navigation Styles */
+        nav {
+            position: fixed;
+            top: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            background: #d0e4c8bd;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(120, 136, 115, 0.2);
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            width: auto;
+            max-width: 90%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        .logo-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: linear-gradient(135deg, var(--primary-sage) 0%, var(--primary-deep-green) 50%, var(--primary-sage) 100%);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(120, 136, 115, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .logo-icon:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 40px rgba(120, 136, 115, 0.3);
+        }
+
+        .logo-icon svg {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 1.125rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary-sage) 0%, var(--primary-deep-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: none;
+        }
+
+        @media (min-width: 640px) {
+            .logo-text {
+                display: inline;
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 0.5rem;
+            }
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-deep-green);
+            font-size: 1rem;
+            padding: 0.5rem 0;
+            text-decoration: none;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -0.25rem;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-sage), var(--primary-deep-green));
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Main Content */
+        main {
+            padding-top: 8rem;
+            padding-bottom: 3rem;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header Section */
+        .header-section {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: slide-in-up 0.8s ease-out;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(210, 220, 182, 0.4);
+            border-radius: 9999px;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+            font-weight: bold;
+            color: var(--primary-deep-green);
+            border: 1px solid rgba(134, 156, 126, 0.4);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--primary-deep-green);
+            line-height: 1.2;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        .header-subtitle {
+            font-size: 1.125rem;
+            color: var(--primary-sage);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Exercise Grid */
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .exercise-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        /* Exercise Card */
+        .exercise-card {
+            position: relative;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(241, 243, 224, 0.95) 0%, rgba(210, 220, 182, 0.95) 100%);
+            border: 1px solid rgba(161, 188, 152, 0.15);
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: scale-in 0.6s ease-out forwards;
+            opacity: 0;
+            box-shadow: 0 10px 30px rgba(120, 136, 115, 0.08);
+        }
+
+        .exercise-card:nth-child(1) { animation-delay: 0.1s; }
+        .exercise-card:nth-child(2) { animation-delay: 0.2s; }
+        .exercise-card:nth-child(3) { animation-delay: 0.3s; }
+        .exercise-card:nth-child(4) { animation-delay: 0.4s; }
+        .exercise-card:nth-child(5) { animation-delay: 0.5s; }
+        .exercise-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .exercise-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(161, 188, 152, 0.2), transparent);
+            z-index: 2;
+        }
+
+        /* Smoother hover effect with elegant shadow and subtle lift */
+        .exercise-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: rgba(161, 188, 152, 0.4);
+            box-shadow: 0 25px 60px rgba(120, 136, 115, 0.15), 0 0 30px rgba(134, 156, 126, 0.1);
+            background: linear-gradient(135deg, rgba(241, 243, 224, 1) 0%, rgba(210, 220, 182, 0.98) 100%);
+        }
+
+        .exercise-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--primary-light-green)/20 0%, var(--primary-sage)/20 100%);
+        }
+
+        /* Smooth image zoom with gentle rotation on hover */
+        .exercise-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .exercise-card:hover .exercise-image {
+            transform: scale(1.12) rotate(1.5deg);
+        }
+
+        /* Update for video element */
+        .exercise-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: block;
+        }
+
+        .exercise-card:hover .exercise-video {
+            transform: scale(1.12) rotate(1.5deg);
+        }
+
+        .exercise-content {
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Smooth icon animation with elegant scaling */
+        .exercise-icon {
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 0.75rem;
+            background: linear-gradient(135deg, rgba(134, 156, 126, 0.15) 0%, rgba(210, 220, 182, 0.15) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .exercise-card:hover .exercise-icon {
+            background: linear-gradient(135deg, var(--primary-sage) 0%, var(--primary-deep-green) 100%);
+            transform: scale(1.15) ;
+            box-shadow: 0 10px 25px rgba(120, 136, 115, 0.2);
+        }
+
+        .exercise-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-deep-green);
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .exercise-description {
+            color: var(--primary-sage);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Refined button hover with smooth lift and glow */
+        .exercise-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary-sage) 0%, var(--primary-deep-green) 100%);
+            color: var(--primary-cream);
+            border: none;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            font-size: 0.9rem;
+            box-shadow: 0 8px 20px rgba(120, 136, 115, 0.12);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Added button background animation effect */
+        .exercise-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+            z-index: 0;
+        }
+
+        .exercise-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .exercise-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(120, 136, 115, 0.25), 0 0 25px rgba(134, 156, 126, 0.15);
+        }
+
+        .exercise-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Animations */
+        @keyframes slide-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scale-in {
+            from {
+                opacity: 0;
+                transform: scale(0.85);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Added subtle floating animation on load */
+        @keyframes float-in {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Gradient accents */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-sage) 0%, var(--primary-deep-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .gradient-radial {
+            background: radial-gradient(circle at 20% 50%, rgba(161, 188, 152, 0.08) 0%, transparent 50%);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            nav {
+                top: 1rem;
+                padding: 0.5rem 1rem;
+                gap: 1rem;
+            }
+
+            .nav-link {
+                font-size: 0.75rem;
+            }
+
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            .exercise-card {
+                border-radius: 1rem;
+            }
+
+            .exercise-image-wrapper {
+                height: 200px;
+            }
+
+            .exercise-content {
+                padding: 1.5rem;
+            }
+
+            .exercise-title {
+                font-size: 1.25rem;
+            }
+        }
+
+        @keyframes ripple-out {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">
+                <svg fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+            </div>
+            <span class="logo-text">Fit-Verse</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="/" class="nav-link">HOME</a>
+            <a href="{{url_for('body_metrics')}}" class="nav-link">BODY METRICS</a>
+            <a href="{{url_for('track_page')}}" class="nav-link">TRACK</a>
+            <a href="{{url_for('exercise_page')}}" class="nav-link active">EXERCISE</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Header -->
+            <section class="header-section">
+                
+                <h1>Find Your Perfect <span class="gradient-text">Workout</span></h1>
+                <p class="header-subtitle">7 comprehensive exercise categories to help you achieve your fitness goals</p>
+            </section>
+
+            <!-- Exercise Grid -->
+            <section class="exercise-grid">
+                <!-- Chest -->
+                <div class="exercise-card">
+                    <div class="exercise-image-wrapper">
+                        <video src="{{ url_for('static', filename='chest.mp4') }}" type=" video/mp4" class="exercise-video" autoplay muted loop playsinline></video>
+                        <div class="exercise-overlay"></div>
+                    </div>
+                    <div class="exercise-content">
+                        <div class="exercise-icon">🔥</div>
+                        <h2 class="exercise-title">Chest</h2>
+                        <p class="exercise-description">Build powerful pectoral muscles with targeted chest exercises. Focus on compound movements and isolation techniques for maximum growth and strength.</p>
+                        <a href="{{url_for('chest')}}"><button class="exercise-btn" onclick="{{url_for('chest')}}">Explore →</button></a>
+                    </div>
+                </div>
+
+                <!-- Back & Lats -->
+                <div class="exercise-card">
+                    <div class="exercise-image-wrapper">
+                        <video src="{{ url_for('static', filename='back.mp4') }}" type=" video/mp4" class="exercise-video" autoplay muted loop playsinline></video>
+                        <div class="exercise-overlay"></div>
+                    </div>
+                    <div class="exercise-content">
+                        <div class="exercise-icon">🏋</div>
+                        <h2 class="exercise-title">Back & Lats</h2>
+                        <p class="exercise-description">Strengthen your posterior chain with comprehensive back exercises. Develop a strong, defined back and achieve impressive lat width and thickness.</p>
+                        <a href="{{url_for('back')}}"><button class="exercise-btn" onclick="{{url_for('back')}}">Explore →</button></a>
+                    </div>
+                </div>
+
+                <!-- Legs -->
+                <div class="exercise-card">
+                    <div class="exercise-image-wrapper">
+                        <video src="{{ url_for('static', filename='legs.mp4') }}" type=" video/mp4" class="exercise-video" autoplay muted loop playsinline></video>
+                        <div class="exercise-overlay"></div>
+                    </div>
+                    <div class="exercise-content">
+                        <div class="exercise-icon">🦵</div>
+                        <h2 class="exercise-title">Legs</h2>
+                        <p class="exercise-description">Build massive, strong legs with science-backed training. Master squats, deadlifts, and leg presses to develop powerful quads, hamstrings, and glutes.</p>
+                        <a href="{{url_for('legs')}}"><button class="exercise-btn" onclick="{{url_for('legs')}}">Explore →</button></a>
+                    </div>
+                </div>
+
+                <!-- shoulders -->
+                <div class="exercise-card">
+                    <div class="exercise-image-wrapper">
+                        <video src="{{ url_for('static', filename='shoulder.mp4') }}" type=" video/mp4" class="exercise-video" autoplay muted loop playsinline></video>
+                        <div class="exercise-overlay"></div>
+                    </div>
+                    <div class="exercise-content">
+                        <div class="exercise-icon">⚡</div>
+                        <h2 class="exercise-title">shoulders</h2>
+                        <p class="exercise-description">Strengthen your posterior chain with comprehensive back exercises. Develop a strong, defined back and achieve impressive lat width and thickness.</p>
+                        <a href="{{url_for('shoulder')}}"><button class="exercise-btn" onclick="{{url_for('shoulder')}}">Explore →</button></a>
+                    </div>
+                </div>
+
+                <!-- Arms -->
+                <div class="exercise-card">
+                    <div class="exercise-image-wrapper">
+                        <video src="{{ url_for('static', filename='arms.mp4') }}" type=" video/mp4" class="exercise-video" autoplay muted loop playsinline></video>
+                        <div class="exercise-overlay"></div>
+                    </div>
+                    <div class="exercise-content">
+                        <div class="exercise-icon">💪</div>
+                        <h2 class="exercise-title">Arms</h2>
+                        <p class="exercise-description">Get bigger, more defined arms with targeted bicep and tricep exercises. Sculpt impressive arm size and strength with proven training methods.</p>
+                        <a href="{{url_for('arms')}}"><button class="exercise-btn" onclick="{{url_for('arms')}}">Explore →</button></a>
+                    </div>
+                </div>
+
+                <!-- HIIT & Cardio -->
+                <div class="exercise-card">
+                    <div class="exercise-image-wrapper">
+                        <video src="{{ url_for('static', filename='hiit.mp4') }}" type=" video/mp4" class="exercise-video" autoplay muted loop playsinline></video>
+                        <div class="exercise-overlay"></div>
+                    </div>
+                    <div class="exercise-content">
+                        <div class="exercise-icon">🏃</div>
+                        <h2 class="exercise-title">HIIT & Cardio</h2>
+                        <p class="exercise-description">Boost your cardiovascular fitness with high-intensity interval training. Burn calories, build endurance, and improve heart health with dynamic cardio workouts.</p>
+                        <a href="{{url_for('hiitcardio')}}"><button class="exercise-btn" onclick="{{url_for('hiitcardio')}}">Explore →</button></a>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // Smooth scroll navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                // e.preventDefault();
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slide-in-up 0.8s ease-out forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.header-section').forEach(el => observer.observe(el));
+
+        // Button interactions
+        document.querySelectorAll('.exercise-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const cardTitle = this.closest('.exercise-card').querySelector('.exercise-title').textContent;
+                console.log(`[v0] Clicked: ${cardTitle} exercise category`);
+                
+                // Add ripple effect on click
+                const ripple = document.createElement('span');
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255, 255, 255, 0.5)';
+                ripple.style.width = '20px';
+                ripple.style.height = '20px';
+                ripple.style.pointerEvents = 'none';
+                this.appendChild(ripple);
+                
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.style.width = size + 'px';
+                ripple.style.height = size + 'px';
+                ripple.style.animation = 'ripple-out 0.6s ease-out';
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+    </script>
+</body>
+</html>
